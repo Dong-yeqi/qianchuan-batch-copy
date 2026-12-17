@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/README.md
+!/manifest.json
+!/model.js
+!/panel.js
+!/panel.html
+!/panel.css
+!/probe.js
+!/worker.js
+!/xlsx.js
+!/16.png
+!/48.png
+!/128.png

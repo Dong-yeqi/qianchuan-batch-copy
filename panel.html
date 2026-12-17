@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>千川消耗数据批量复制</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <div id="view">
+  <header><img src="48.png" width="30" height="30" alt=""><h1>千川消耗数据批量复制</h1><small>1.4.1</small><span id="badge">已关闭</span></header>
+  <main>
+    <section class="settings">
+      <fieldset id="config" disabled>
+        <div class="seg">
+          <label><input type="radio" name="mode" value="auto" checked><span>自动搜索</span></label>
+          <label><input type="radio" name="mode" value="manual"><span>手动搜索</span></label>
+        </div>
+        <div class="line"><label for="word">计划关键词</label><span class="tag" id="scope">网页搜索合计</span></div>
+        <input id="word" type="text" maxlength="80" placeholder="输入品类、姓名或计划关键词" autocomplete="off">
+        <div class="line">
+          <span>统计日期</span>
+          <label class="range-option"><input type="checkbox" id="range">跨日期</label>
+        </div>
+        <div class="day">
+          <label for="date" id="startLabel" hidden>开始</label>
+          <input type="date" id="date" aria-label="开始日期" required>
+          <button id="yesterday">昨天</button><button id="today">今天</button>
+        </div>
+        <div class="day" id="endLine" hidden>
+          <label for="endDate">结束</label>
+          <input type="date" id="endDate" aria-label="结束日期" required>
+        </div>
+        <p id="rangeHint" hidden></p>
+      </fieldset>
+      <p id="help"></p>
+      <div class="buttons"><button id="toggle" class="primary" disabled>开启采集</button><button id="retry" hidden>重新检测</button></div>
+    </section>
+    <p id="status" role="status">关闭时不会读取网页。</p>
+    <div class="line results"><h2>账户记录 <span id="amount">0</span></h2><button class="link" id="history">历史记录</button></div>
+    <div id="rangeSummary" hidden></div>
+    <select id="past" aria-label="历史记录" hidden></select>
+    <div class="totals" id="totals" hidden>
+      <div>消耗 <strong id="spend"></strong></div><div>成交金额<strong id="sales"></strong></div>
+      <div>成交数<strong id="orders"></strong></div><div>综合 ROI<strong id="roi"></strong></div>
+    </div>
+    <div id="toolbar" hidden>
+      <input type="search" id="filter" placeholder="查找账户名称或 ID" aria-label="查找账户">
+      <div class="line"><span id="progress"></span><button id="clear" class="link">清空本组</button></div>
+    </div>
+    <div id="list"></div>
+    <div id="empty">
+      <svg viewBox="0 0 56 48" width="56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="12" y="5" width="33" height="36" rx="5"/><path d="M19 15h19M19 23h11M19 31h8"/><circle cx="41" cy="33" r="10" fill="#f7faf9"/><path d="M36 33h10m-5-5v10"/></svg>
+      <b>本组还没有记录</b><span>开启采集后，依次打开要统计的账户。</span>
+    </div>
+    <details><summary>采集与复制规则</summary>
+      <p>仅检测当前窗口选中的巨量工作台账户。看到“已记录”再切换账户。停止采集或关闭侧边栏后不再读取。</p>
+      <p>直接记录计划列表的合计，包含网页筛选后的全部匹配项，不限品类。若只想统计某人某品类，请按真实计划名称输入连续关键词。旧版 记录在历史中单独保留。</p>
+      <p>复制顺序为消耗、转化数、成交数、成交金额、转化成本、ROI。转化成本等于消耗。只在钉钉目标行连续且顺序一致时批量粘贴。</p>
+      <p>数据仅存在本机 Chrome。卸载扩展会清除记录，请提前导出。</p>
+    </details>
+  </main>
+  </div>
+  <footer hidden><button id="export">导出 Excel</button><button class="primary" id="copy">全部复制</button></footer>
+  <div id="toast" role="status" hidden></div>
+  <template id="entry">
+    <article>
+      <div class="account-head">
+        <b class="name"></b>
+        <button class="copy" data-act="copy">复制本行</button>
+        <small class="meta"></small>
+      </div>
+      <div class="metrics"></div>
+      <div class="line"><small class="source"></small>
+        <div class="actions"><button data-act="up" title="上移" aria-label="上移">↑</button><button data-act="down" title="下移" aria-label="下移">↓</button><button data-act="remove">删除</button></div>
+      </div>
+    </article>
+  </template>
+  <dialog id="modal"><h2 id="question"></h2><p id="description"></p><form method="dialog" class="buttons"><button value="cancel" autofocus>取消</button><button value="yes" class="primary">确认</button></form></dialog>
+</body>
+</html>

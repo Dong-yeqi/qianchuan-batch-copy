@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "千川消耗数据批量复制",
+  "description": "按日期和关键词记录千川工作台计划合计，复制钉钉六列或导出 Excel。",
+  "version": "1.4.1",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "scripting"],
+  "host_permissions": ["https://business.oceanengine.com/*"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_title": "打开千川消耗数据批量复制" },
+  "icons": { "16": "16.png", "48": "48.png", "128": "128.png" },
+  "side_panel": { "default_path": "panel.html" }
+}
